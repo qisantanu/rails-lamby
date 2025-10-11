@@ -2,22 +2,36 @@ AWSTemplateFormatVersion: '2010-09-09'
 Transform: AWS::Serverless-2016-10-31
 Description: Rails app via Lamby
 
+Globals:
+  Function:
+    Timeout: 30
+    MemorySize: 1024
+    Runtime: ruby3.2
+    Environment:
+      Variables:
+        RAILS_ENV: production
+        RACK_ENV: production
+
 Resources:
   RailsFunction:
     Type: AWS::Serverless::Function
     Properties:
       FunctionName: rails-lamby-app
       Handler: lamby.handler
-      Runtime: ruby3.2
-      MemorySize: 1024
-      Timeout: 30
-      Environment:
-        Variables:
-          RAILS_ENV: production
-          RACK_ENV: production
+      CodeUri: .
       Events:
-        HttpApi:
-          Type: HttpApi
+        ApiGatewayProxy:
+          Type: Api
           Properties:
             Path: /{proxy+}
             Method: ANY
+        RootPath:
+          Type: Api
+          Properties:
+            Path: /
+            Method: ANY
+
+Outputs:
+  RailsApi:
+    Description: "API Gateway endpoint URL for your Rails app"
+    Value: !Sub "https://${ServerlessRestApi}.execute-api.${AWS::Region}.amazonaws.com/Prod/"

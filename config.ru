@@ -2,5 +2,11 @@
 
 require_relative "config/environment"
 
-run Rails.application
-Rails.application.load_server
+require 'lamby'
+
+$rails_app = Rack::Builder.new do
+  run Rails.application
+end.to_app
+
+run Lamby.handler
+# Rails.application.load_server
