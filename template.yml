@@ -1,0 +1,23 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Rails app via Lamby
+
+Resources:
+  RailsFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: rails-lamby-app
+      Handler: lamby.handler
+      Runtime: ruby3.2
+      MemorySize: 1024
+      Timeout: 30
+      Environment:
+        Variables:
+          RAILS_ENV: production
+          RACK_ENV: production
+      Events:
+        HttpApi:
+          Type: HttpApi
+          Properties:
+            Path: /{proxy+}
+            Method: ANY
