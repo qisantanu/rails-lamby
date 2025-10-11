@@ -39,4 +39,4 @@ group :development, :test do
 end
 
 # Lamby for Rails on Lambda
-gem 'lamby', '5.2.0', require: 'lamby'
+gem 'lamby', '6.0.1', require: 'lamby'
