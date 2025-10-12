@@ -32,3 +32,6 @@
 /config/master.key
 
 .aws-sam/
+
+# Ignore aws credential file
+set_aws_cred.sh

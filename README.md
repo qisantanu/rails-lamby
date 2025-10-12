@@ -5,23 +5,31 @@ application up and running.
 
 Things you may want to cover:
 
-* Ruby version
-
-* System dependencies
-
+### Tech requirements
+* Ruby 3.2
+* Rails 8.0.2+
+* No Database
+* System dependencies (No special to mention)
 * Configuration
+   - `config.ru` is modified to work with `lamby` rubygem
+   - A `lamby.rb` file is created in the root folder. That is the handler called from config.ru
 
-* Database creation
+#### What is config.ru?
+The config.ru file is a Rack configuration file.
+`.ru` stands for Rack Up.
 
-* Database initialization
+It tells a Rack-compatible server (like Puma, Thin, or Unicorn) how to start your Rails app.
+Essentially, it’s the entry point for the server.
 
-* How to run the test suite
+In this app, we modified the file to point to `lamby.rb` file
 
-* Services (job queues, cache servers, search engines, etc.)
+### Deployment instructions
 
-* Deployment instructions
 We need to make sure sam cli is installed.
-Can check the version: sam -V
+Can check the version: `sam -V`
+
+The app is deployed in the AWS as a serverless. API Gateway is there to serve proxy HTTP request.
+
 
 ### Build an extension
 `sam build --use-container`
@@ -46,3 +54,9 @@ Setting default arguments for 'sam deploy'
 	SAM configuration environment [default]: 
 ```
 * ...
+
+### Future deployment
+
+`sam build --use-container`
+
+`sam deploy`

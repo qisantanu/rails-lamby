@@ -30,6 +30,20 @@ Resources:
           Properties:
             Path: /
             Method: ANY
+  RailsApiUsageplan:
+    Type: AWS::ApiGateway::UsagePlan
+    Properties:
+      UsagePlanName: RailsApiUsagePlan
+      Description: "Usage plan for Rails API"
+      Throttle:
+        RateLimit: 0.033
+        BurstLimit: 1
+      Quota:
+        Limit: 1000
+        Period: MONTH
+      ApiStages:
+        - ApiId: !Ref ServerlessRestApi
+          Stage: Prod
 
 Outputs:
   RailsApi:
