@@ -1,4 +1,5 @@
 Rails.application.routes.draw do
-  get "/" => "hello#index"
+  root 'home#index'
+  get "/home" => "home#index"
   get "/hello" => "hello#index"
 end

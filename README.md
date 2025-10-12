@@ -60,3 +60,10 @@ Setting default arguments for 'sam deploy'
 `sam build --use-container`
 
 `sam deploy`
+
+### Before deployment
+
+Test locally.
+
+Start the sam `sam local start-api`
+And access the app from browser.
